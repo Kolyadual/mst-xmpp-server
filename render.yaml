@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: messthon-xmpp
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ERLANG_NODE_ARG
+        value: "-kernel inet_dist_listen_min 9000 -kernel inet_dist_listen_max 9000"
+      - key: HOME
+        value: /opt/ejabberd
+    healthCheckPath: /

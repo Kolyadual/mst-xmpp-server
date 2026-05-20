@@ -1,0 +1,60 @@
+# Пример минимальной конфигурации для Render.com
+hosts:
+  - "mstservers.com" # ЗАМЕНИТЕ НА СВОЙ ДОМЕН
+
+loglevel: info
+
+listen:
+  - port: 10000
+    ip: "0.0.0.0"
+    module: ejabberd_http
+    request_handlers:
+      /ws: ejabberd_http_ws
+    tls: false
+    protocol_options:
+      - 'no_sslv2'
+      - 'no_sslv3'
+      - 'no_tlsv1'
+      - 'no_tlsv1_1'
+
+auth_method: internal
+
+acl:
+  admin:
+    user:
+      - "[email protected]" # ЗАМЕНИТЕ НА СВОЙ БУДУЩИЙ JID
+
+access_rules:
+  configure:
+    - allow: admin
+  announce:
+    - allow: admin
+  local:
+    - allow: local
+  all:
+    - allow: all
+
+modules:
+  mod_adhoc:
+  mod_admin_extra:
+  mod_announce:
+    access: announce
+  mod_blocking:
+  mod_caps:
+  mod_carboncopy:
+  mod_configure:
+  mod_disco:
+  mod_last:
+  mod_mam:
+    assume_mam_usage: true
+    default: always
+  mod_muc:
+    host: "muc.@HOST@"
+  mod_offline:
+  mod_ping:
+  mod_pres_counter:
+  mod_privacy:
+  mod_private:
+  mod_pubsub:
+  mod_roster:
+  mod_vcard:
